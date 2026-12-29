@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { localeLabels, locales, type Locale } from "@/lib/i18n";
+import { basePath } from "@/lib/basePath";
+import { cvFileName, localeLabels, locales, type Locale } from "@/lib/i18n";
 
 export default function LanguageSwitcher({ current, label, downloadLabel }: { current: Locale; label: string; downloadLabel: string }) {
   return (
@@ -16,7 +17,7 @@ export default function LanguageSwitcher({ current, label, downloadLabel }: { cu
           {localeLabels[locale]}
         </Link>
       ))}
-      <a href={`/${current}/cv`} download title={downloadLabel} aria-label={downloadLabel} className="rounded border-l border-emerald-400/30 px-2.5 py-1 hover:bg-emerald-400/20">
+      <a href={`${basePath}/${current}/cv.pdf`} download={cvFileName(current)} title={downloadLabel} aria-label={downloadLabel} className="rounded border-l border-emerald-400/30 px-2.5 py-1 hover:bg-emerald-400/20">
         PDF ↓
       </a>
     </nav>

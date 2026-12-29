@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Particles, Reveal, Tilt, Typewriter } from "@/components/effects";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { dictionaries, hasLocale } from "@/lib/i18n";
+import { basePath } from "@/lib/basePath";
+import { cvFileName, dictionaries, hasLocale } from "@/lib/i18n";
 import { contacts, name, skills } from "@/lib/i18n/shared";
 
 const link = "underline underline-offset-4 hover:text-white";
@@ -69,7 +70,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </External>
             ))}
           </div>
-          <a href={`/${lang}/cv`} download className="mt-4 self-start rounded bg-emerald-400 px-4 py-2.5 text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-emerald-300">
+          <a href={`${basePath}/${lang}/cv.pdf`} download={cvFileName(lang)} className="mt-4 self-start rounded bg-emerald-400 px-4 py-2.5 text-sm font-bold text-black transition hover:-translate-y-1 hover:bg-emerald-300">
             {t.pdf.download} ↓
           </a>
           <p className="mt-10 text-sm text-emerald-200/50">{t.ui.scroll}</p>

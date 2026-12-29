@@ -13,3 +13,5 @@ export const localeLabels: Record<Locale, string> = { en: "EN", it: "IT", uk: "U
 export const dictionaries: Record<Locale, Dictionary> = { en, it, uk };
 
 export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
+
+export const cvFileName = (locale: Locale) => `Andrii_Tkachuk_CV_${locale.toUpperCase()}.pdf`;

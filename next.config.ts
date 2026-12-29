@@ -1,17 +1,17 @@
 import type { NextConfig } from "next";
-import { defaultLocale } from "./lib/i18n";
+
+// GitHub Pages serves a project site from /<repository>; the deploy workflow passes that prefix in.
+// It is empty locally and on a custom domain.
+const basePath = process.env.PAGES_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   experimental: {
     agentFeedback: true,
   },
-  // The site always opens in the default language.
-  async redirects() {
-    return [{ source: "/", destination: `/${defaultLocale}`, permanent: false }];
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

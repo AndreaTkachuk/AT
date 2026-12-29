@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import { basePath } from "@/lib/basePath";
 import { dictionaries, hasLocale, locales } from "@/lib/i18n";
 import { name } from "@/lib/i18n/shared";
 import "../globals.css";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: `${name} — ${t.role}`,
     description: t.description,
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${basePath}/${l}/`])) },
   };
 }
 
